@@ -23,6 +23,12 @@ JOKE = (
     "were 'hey I think I li' \u2014 and now she thinks I'm a liar."
 )
 
+# Scorer gate (RULES.txt): UTF-8 text of 1 to 140 characters, one line,
+# not only white space. Fail loudly here rather than score Valid=0.
+assert 1 <= len(JOKE) <= 140, f"joke is {len(JOKE)} characters"
+assert "\n" not in JOKE, "entry must be a single line"
+assert JOKE.strip(), "entry must not be only white space"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
